@@ -204,6 +204,9 @@ int TestRunner::run() {
     // Read request data.
     auto request_size = llvm::support::endian::byte_swap(
         request_header, llvm::endianness::little);
+    // An empty message (size == 0) is the termination signal.
+    if (request_size == 0)
+      return 0;
     llvm::SmallVector<char, 0> request_data;
     request_data.assign(request_size, 0);
     ioSize = fread(request_data.data(), request_size, 1, stdin);
